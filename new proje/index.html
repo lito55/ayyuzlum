@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Bir Sürprizim Var ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        #star-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        
+        .section {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 30px; text-align: center; position: relative; z-index: 1;
+            opacity: 0; transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #4cc9f0; margin-bottom: 20px; text-shadow: 0 0 20px rgba(76, 201, 240, 0.5); }
+        p { font-size: 1.15rem; line-height: 1.8; font-weight: 300; color: #e0e0e0; }
+        .highlight { color: #ff4d6d; font-weight: 600; text-shadow: 0 0 10px rgba(255, 77, 109, 0.4); }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 25px; border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            width: 100%; max-width: 340px;
+        }
+        .floating-emoji { font-size: 3.5rem; margin-bottom: 25px; display: block; animation: bounceEmoji 3s ease-in-out infinite; }
+        @keyframes bounceEmoji { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        
+        .ig-button {
+            display: inline-block; margin-top: 30px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white; text-decoration: none; padding: 14px 30px; border-radius: 50px; font-weight: 600;
+        }
+        .scroll-hint {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            font-size: 0.8rem; color: #4cc9f0; z-index: 10; animation: fade 2s infinite;
+        }
+        @keyframes fade { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body onclick="playMusic()" ontouchstart="playMusic()" onwheel="playMusic()">
+
+    <canvas id="star-canvas"></canvas>
+    <div class="scroll-hint">Devam etmek için dokun veya kaydır ⇣</div>
+
+    <audio id="bg-audio" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="section">
+        <span class="floating-emoji">💫</span>
+        <h1>Her Şey 10 Ocak'ta Başladı...</h1>
+        <div style="padding: 0 15px;">
+            <p>Bana her ne kadar <span class="highlight">"devrem"</span> veya <span class="highlight">"koçum"</span> desen de...</p>
+            <p style="margin-top: 15px;">Benim için her zaman <span class="highlight">Ay Yüzlüm</span> olarak kalacaksın.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="floating-emoji">🎈</span>
+        <div class="glass-card">
+            <p>9 gün önce konuşmaya başladık, bu kadar <span class="highlight">eğlenceli</span> geçiçeğini tahmin etmemiştim.</p>
+            <p style="margin-top: 20px;">Seni tanıdığım her gün benim için çok kıymetli olucak.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="floating-emoji">🎧</span>
+        <div class="glass-card">
+            <p>En sevdiğin şarkıyı buraya bıraktım...</p>
+            <p style="margin-top: 15px; font-style: italic;">"Nasıl bulduk birbirimizi bilmiyorum ama?"</p>
+            <p style="margin-top: 15px;">İyi ki denk gelmişiz <span class="highlight">Ay Yüzlüm</span> oldun.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="glass-card">
+            <span class="floating-emoji">💎</span>
+            <h1>Gülümsediysen Tamamdır...</h1>
+            <p>Sürpriz aslında bu site değil, senin o güzel <span class="highlight">gülüşündü.</span></p>
+            <a href="https://www.instagram.com/enessn55/" class="ig-button">Bana Instagram'dan Yaz ✨</a>
+        </div>
+    </section>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        let isStarted = false;
+
+        function playMusic() {
+            if (!isStarted) {
+                audio.currentTime = 66; 
+                audio.volume = 0.1; // SES SEVİYESİ BURADA (%20 yapıldı)
+                audio.play().then(() => {
+                    isStarted = true;
+                    document.querySelector('.scroll-hint').style.display = 'none';
+                }).catch(e => console.log("Etkileşim bekleniyor..."));
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    playMusic();
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+        // Yıldızlar
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        for(let i=0; i<80; i++) {
+            stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 1.5, speed: Math.random() * 0.3 + 0.1 });
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            stars.forEach(s => {
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+                s.y -= s.speed; if(s.y < 0) s.y = canvas.height;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
